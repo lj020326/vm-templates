@@ -26,23 +26,23 @@ echo "==> Detected OS Family: ${OS_FAMILY:-unknown}"
 # =============================================================================
 echo "==> Cleaning up networking artifacts..."
 
-# Debian/Ubuntu - Netplan cleanup
-if [[ "$OS_FAMILY" == "debian" ]]; then
-    echo "==> Debian/Ubuntu: Cleaning netplan configs..."
-
-    # Remove cloud-init generated files
-    sudo rm -f /etc/netplan/50-cloud-init.yaml
-    sudo rm -f /etc/netplan/*cloud-init*.yaml
-
-    # Keep only our high-priority stable config, remove others
-    sudo find /etc/netplan -name "*.yaml" ! -name "01-*" -delete 2>/dev/null || true
-
-    # Re-apply netplan if any config exists
-    if sudo ls /etc/netplan/*.yaml >/dev/null 2>&1; then
-        sudo netplan generate 2>/dev/null || true
-        sudo netplan apply 2>/dev/null || true
-    fi
-fi
+## Debian/Ubuntu - Netplan cleanup
+#if [[ "$OS_FAMILY" == "debian" ]]; then
+#    echo "==> Debian/Ubuntu: Cleaning netplan configs..."
+#
+#    # Remove cloud-init generated files
+#    sudo rm -f /etc/netplan/50-cloud-init.yaml
+#    sudo rm -f /etc/netplan/*cloud-init*.yaml
+#
+#    # Keep only our high-priority stable config, remove others
+#    sudo find /etc/netplan -name "*.yaml" ! -name "01-*" -delete 2>/dev/null || true
+#
+#    # Re-apply netplan if any config exists
+#    if sudo ls /etc/netplan/*.yaml >/dev/null 2>&1; then
+#        sudo netplan generate 2>/dev/null || true
+#        sudo netplan apply 2>/dev/null || true
+#    fi
+#fi
 
 # RedHat family - Basic NetworkManager cleanup
 if [[ "$OS_FAMILY" == "redhat" ]]; then
@@ -64,11 +64,11 @@ fi
 
 echo "==> Network cleanup completed."
 
-# =============================================================================
-# SSH Host Keys
-# =============================================================================
-echo "==> Cleaning up SSH host keys..."
-sudo rm -f /etc/ssh/ssh_host_*
+## =============================================================================
+## SSH Host Keys
+## =============================================================================
+#echo "==> Cleaning up SSH host keys..."
+#sudo rm -f /etc/ssh/ssh_host_*
 
 # =============================================================================
 # OS-specific package cleanup
@@ -102,7 +102,7 @@ sudo bash -c "cat /dev/null > /etc/hostname"
 if [ -f /etc/machine-id ]; then
     echo "==> Resetting machine-id..."
     sudo truncate -s 0 /etc/machine-id
-    sudo echo -n > /etc/machine-id
+    echo -n | sudo tee /etc/machine-id > /dev/null
 fi
 
 if [ -f /var/lib/dbus/machine-id ]; then
@@ -110,8 +110,16 @@ if [ -f /var/lib/dbus/machine-id ]; then
     sudo ln -s /etc/machine-id /var/lib/dbus/machine-id 2>/dev/null || true
 fi
 
-# Cleanup shell history
-history -w
-history -c
+# =============================================================================
+# Clear shell history safely
+# =============================================================================
+echo "==> Clearing shell history..."
+if [ -n "$HISTFILE" ]; then
+    history -w
+    cat /dev/null > "$HISTFILE"
+fi
+
+# Clear current session history memory if enabled, without failing if missing
+history -c 2>/dev/null || true
 
 echo "==> Full cleanup completed successfully"
