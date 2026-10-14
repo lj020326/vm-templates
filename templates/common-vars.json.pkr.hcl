@@ -121,6 +121,11 @@ variable "ansible_playbook_vault_password_file" {
   default = "~/.vault_pass"
 }
 
+variable "ansible_remote_tmp" {
+  type    = string
+  default = "/var/tmp"
+}
+
 variable "ansible_staging_directory" {
   type    = string
   default = "/var/tmp/packer-provisioner-ansible-local"

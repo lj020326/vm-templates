@@ -163,7 +163,7 @@
       "type": "shell",
       "execute_command": "echo '{{ user `ssh_username` }}' | {{.Vars}} sudo -S -E bash '{{.Path}}'",
       "scripts": [
-        "_common/scripts/install_cacerts.sh"
+        "_common/scripts/install-cacerts.sh"
       ]
     },
     {
@@ -194,7 +194,7 @@
     {
       "type": "ansible-local",
       "staging_directory": "{{ user `ansible_staging_directory` }}",
-      "clean_staging_directory": "false",
+      "clean_staging_directory": false,
       "playbook_dir": "{{ user `ansible_playbook_dir` }}",
       "playbook_file": "{{ user `ansible_playbook_file` }}",
       "command": "{{ user `ansible_command` }}",
@@ -203,7 +203,7 @@
       "inventory_file": "{{ user `ansible_inventory_file` }}",
       "group_vars": "{{ user `ansible_inventory_group_vars` }}",
       "extra_arguments": [
-        "--tag", "{{ user `ansible_playbook_tag` }}",
+        "--tags", "{{ user `ansible_playbook_tag` }}",
         "--vault-password-file={{ user `ansible_playbook_vault_password_file` }}",
         "-e", "@{{ user `ansible_playbook_vault` }}"
       ]

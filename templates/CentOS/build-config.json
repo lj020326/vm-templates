@@ -79,7 +79,7 @@
       "type": "shell",
       "execute_command": "echo '${var.build_username}' | sudo -H -S bash -c '{{ .Vars }} bash {{.Path}}' -c /tmp/cacerts.cfg",
       "scripts": [
-        "_common/scripts/${var.vm_guest_os_family}/install_cacerts.sh"
+        "_common/scripts/${var.vm_guest_os_family}/install-cacerts.sh"
       ]
     },
     {
@@ -141,7 +141,7 @@
     {
       "type": "ansible-local",
       "staging_directory": "${var.ansible_staging_directory}",
-      "clean_staging_directory": "false",
+      "clean_staging_directory": false,
       "playbook_dir": "${var.ansible_playbook_dir}",
       "playbook_file": "${var.ansible_playbook_file}",
       "command": "${var.ansible_command}",
@@ -150,7 +150,7 @@
       "inventory_file": "${var.ansible_inventory_file}",
       "group_vars": "${var.ansible_inventory_group_vars}",
       "extra_arguments": [
-        "--tag", "${var.ansible_playbook_tag}",
+        "--tags", "${var.ansible_playbook_tag}",
         "--vault-password-file=${var.ansible_playbook_vault_password_file}",
         "-e", "@${var.ansible_playbook_vault}"
       ]

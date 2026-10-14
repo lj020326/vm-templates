@@ -167,6 +167,7 @@
     "ansible_playbook_vault_password_file": "~/.vault_pass",
     "ansible_staging_directory": "/var/tmp/packer-provisioner-ansible-local",
     "ansible_staging_directory_orig": "/tmp/packer-provisioner-ansible-local",
+    "ansible_remote_tmp": "/var/tmp",
     "ansible_vault_password": "{{ env `ANSIBLE_VAULT_PASSWORD` }}",
     "ansible_bitbucket_ssh_key_string": "{{ env `ANSIBLE_BITBUCKET_SSH_KEY_STRING` }}"
   },
