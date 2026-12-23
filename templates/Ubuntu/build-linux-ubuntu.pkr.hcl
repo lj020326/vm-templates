@@ -66,11 +66,12 @@ locals {
     // This types a command to load the Linux kernel from the specified path with the 'autoinstall' option and the value of the 'data_source_command' local variable.
     // The 'autoinstall' option is used to automate the installation process.
     // The 'data_source_command' local variable is used to specify the kickstart data source configured in the common variables.
-    "linux /casper/vmlinuz --- autoinstall ${local.data_source_command}",
+    "linux /casper/vmlinuz --- autoinstall ${local.data_source_command}<enter>",
     // This sends the "enter" key and then waits. This is typically used to execute the command and give the system time to process it.
-    "<enter><wait>",
+    "<wait3s>",
     // This types a command to load the initial RAM disk from the specified path.
-    "initrd /casper/initrd<enter><wait>",
+    "initrd /casper/initrd<enter>",
+    "<wait10s>",
     // This types the "boot" command. This starts the boot process using the loaded kernel and initial RAM disk.
     "boot",
     // This sends the "enter" key. This is typically used to execute the command.

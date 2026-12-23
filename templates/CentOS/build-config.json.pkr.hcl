@@ -103,7 +103,7 @@ build {
 
   provisioner "shell" {
     execute_command = "echo '${var.build_username}' | sudo -H -S bash -c '{{ .Vars }} bash {{ .Path }}' -c /tmp/cacerts.cfg"
-    scripts         = ["_common/scripts/${var.vm_guest_os_family}/install_cacerts.sh"]
+    scripts         = ["_common/scripts/${var.vm_guest_os_family}/install-cacerts.sh"]
   }
 
   provisioner "shell" {
@@ -140,9 +140,9 @@ build {
   }
 
   provisioner "ansible-local" {
-    clean_staging_directory = "false"
+    clean_staging_directory = false
     command                 = "${var.ansible_command}"
-    extra_arguments         = ["--tag", "${var.ansible_playbook_tag}", "--vault-password-file=${var.ansible_playbook_vault_password_file}", "-e", "@${var.ansible_playbook_vault}"]
+    extra_arguments         = ["--tags", "${var.ansible_playbook_tag}", "--vault-password-file=${var.ansible_playbook_vault_password_file}", "-e", "@${var.ansible_playbook_vault}"]
     galaxy_command          = "${var.ansible_galaxy_command}"
     galaxy_file             = "${var.ansible_galaxy_req_file}"
     group_vars              = "${var.ansible_inventory_group_vars}"

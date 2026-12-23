@@ -170,7 +170,14 @@ git add templates/ && git commit -m "chore: refresh packer hcl configs"
 
 * **Reporting Issues:** Please use the GitHub Issues tab to report bugs or request features.
 * **Pull Requests:** Contributions are welcome. Please ensure all Molecule tests pass before submitting.
-* **Contact:** Connect with [Lee James Johnson on LinkedIn](https://www.linkedin.com/in/leejjohnson/).
+
+---
+
+## 🛡️ Identity & Maintainer
+* **Maintainer:** Lee Johnson
+* **Contact:** <ljohnson@dettonville.org>
+* **LinkedIn:** https://www.linkedin.com/in/leejjohnson/
+* **System Framework:** [Dettonville Cloud Infrastructure Services](https://dettonville.org)
 
 ---
 

@@ -157,7 +157,7 @@ def convert_json_to_hcl(json_path: Path, file_type: str = "vars", build_platform
     # Write with explicit Unix (LF) line endings
     hcl_path.write_text(content, encoding="utf-8", newline="\n")
 
-    logging.info(f"✓ Converted {json_path.name} → {hcl_path.name}")
+    logging.info(f"✓ Converted {json_path.name} → {hcl_path.name} (type: {file_type})")
 
 
 def link_common_hcl_files(dist_dir: Path):

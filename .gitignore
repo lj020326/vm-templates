@@ -31,7 +31,25 @@ Gemfile.lock
 Berksfile.lock
 *.log
 
-archive/
-save/
+# Packaged LLM context (regenerated each run; large)
+.package_dir.context.yml
+.package_dir.*.yml
+**/index_package.tar.gz
+
+.code_index/
+.rsync/
 .idea/
+.vscode/
+save/
+.gradle/
+.DS_Store
+
+*~
+*.log
+.vault_pass
+
+# ---------------------------------------------------------------------------
+# avoid push to public
+# ---------------------------------------------------------------------------
+archive/
 .gitmodules.int
